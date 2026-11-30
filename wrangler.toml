@@ -4,6 +4,8 @@
 name = "1oakdental"
 main = "worker/index.js"
 compatibility_date = "2026-11-25"
+# Keep variables added in the Cloudflare dashboard (the ZOIE_* values below) when this file is deployed.
+keep_vars = true
 
 [assets]
 directory = "./dist"
@@ -23,3 +25,9 @@ MAIL_FROM = "forms@1oakdental.ca"
 # Optional: also post each submission as JSON somewhere (Zapier, Make, a spreadsheet):
 # FORM_WEBHOOK_URL = ""
 # REFERRAL_WEBHOOK_URL = ""
+
+# Zoie CRM (Teraleads): each consultation request is also sent to Zoie once these three exist. Add them in the
+# Cloudflare dashboard (Settings > Variables and Secrets) or with `npx wrangler secret put NAME`. Never write the values here.
+#   ZOIE_BACKEND_URL    Zoie API address, no trailing slash
+#   ZOIE_FORM_ID        ID of the 1 Oak Dental form in Zoie
+#   ZOIE_FORM_API_KEY   secret

@@ -21,7 +21,7 @@ function asText(data) {
     .join('\n');
 }
 
-export async function forward({ request, env, webhookVar, fields, required, kind, multi = [] }) {
+export async function forward({ request, env, webhookVar, fields, required, kind, multi = [], onValid }) {
   const form = await request.formData();
   if (form.get('company')) {
     return Response.redirect(new URL('/thank-you/', request.url), 303); // honeypot: bot
@@ -31,6 +31,9 @@ export async function forward({ request, env, webhookVar, fields, required, kind
   );
   if (required.some((f) => !data[f])) {
     return new Response('Please fill in all required fields.', { status: 400 });
+  }
+  if (onValid) {
+    try { await onValid(form); } catch (e) { console.error('onValid failed', e && e.message); }
   }
   const submitted_at = new Date().toISOString();
   const callUs = `Please call ${practice.phone}.`;
